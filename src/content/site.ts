@@ -8,6 +8,7 @@ export const BRAND = {
 export const CONTACTS = {
   telegram: "https://t.me/teamdominant_get_bot/",
   email: "support@dominants.link",
+  cabinet: "https://infra.dominants.link",
 } as const
 
 export const META = {
@@ -523,6 +524,7 @@ export const FOOTER = {
       links: [
         { href: "/legal.html#privacy", label: { ru: "Конфиденциальность", en: "Privacy policy" } },
         { href: "/legal.html#terms", label: { ru: "Соглашение", en: "User agreement" } },
+        { href: "/legal.html#recurring", label: { ru: "Рекуррентные платежи", en: "Recurring payments" } },
         { href: "/legal.html#requisites", label: { ru: "Реквизиты", en: "Company details" } },
       ],
     },

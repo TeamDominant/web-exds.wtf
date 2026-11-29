@@ -4,7 +4,8 @@ import type { Text } from "@/lib/i18n"
 export type LegalBlock =
   | { type: "h3"; text: Text }
   | { type: "p"; text: Text }
-  | { type: "ul"; items: Text[] }
+  /** An item with `link` renders the link after its text. */
+  | { type: "ul"; items: (Text & { link?: { href: string; label: string } })[] }
   /** Label → value table, e.g. company details; a row with `href` renders as a link. */
   | { type: "details"; rows: { label: Text; value: Text; href?: string }[] }
 
@@ -18,13 +19,13 @@ export const LEGAL_META = {
   kicker: { ru: "Правовое", en: "Legal" },
   title: { ru: "Документы и конфиденциальность", en: "Terms & privacy" },
   subtitle: {
-    ru: "Политика конфиденциальности и пользовательское соглашение сервиса TeamDominant.",
-    en: "The TeamDominant privacy policy and user agreement.",
+    ru: "Политика конфиденциальности, пользовательское соглашение и согласие на рекуррентные платежи сервиса TeamDominant.",
+    en: "The TeamDominant privacy policy, user agreement and recurring payments consent.",
   },
   pageTitle: { ru: "Правовое – TeamDominant", en: "Legal – TeamDominant" },
   description: {
-    ru: "Политика конфиденциальности и пользовательское соглашение TeamDominant.",
-    en: "TeamDominant privacy policy and user agreement.",
+    ru: "Политика конфиденциальности, пользовательское соглашение и согласие на рекуррентные платежи TeamDominant.",
+    en: "TeamDominant privacy policy, user agreement and recurring payments consent.",
   },
 } satisfies Record<string, Text>
 
@@ -362,6 +363,123 @@ export const LEGAL_SECTIONS: LegalSection[] = [
       p(
         "Используя Сервис, в том числе запуская бота и/или вводя команду /start, Пользователь подтверждает, что ознакомился с настоящим Соглашением и принимает его условия в полном объёме.",
         "By using the Service, including launching the bot and/or sending the /start command, the User confirms that they have read this Agreement and accept its terms in full."
+      ),
+    ],
+  },
+  {
+    id: "recurring",
+    title: { ru: "Согласие на рекуррентные платежи", en: "Recurring payments consent" },
+    blocks: [
+      h3("1. Общие положения", "1. General provisions"),
+      p(
+        "Настоящее Согласие регулирует порядок автоматического регулярного списания денежных средств с банковской карты Пользователя в пользу ОсОО «Пэй Флоу» за предоставление доступа к сервису защищённого соединения TeamDominant по выбранному тарифу подписки.",
+        "This Consent governs the automatic regular debiting of funds from the User's bank card in favour of Pay Flow LLC (ОсОО «Пэй Флоу») for access to the TeamDominant secure-connection service under the chosen subscription plan."
+      ),
+      p(
+        "Рекуррентный платёж – это автоматическое повторное списание денежных средств без повторного ввода реквизитов банковской карты Пользователем.",
+        "A recurring payment is an automatic repeat debit of funds without the User entering their bank card details again."
+      ),
+
+      h3("2. Подключение рекуррентных платежей", "2. Enabling recurring payments"),
+      p(
+        "Подключение рекуррентных платежей осуществляется при первой оплате услуги на сайте dominants.link или в Telegram-боте TeamDominant.",
+        "Recurring payments are enabled with the first payment for the service on the dominants.link website or in the TeamDominant Telegram bot."
+      ),
+      p(
+        "Совершая первую оплату и подтверждая согласие с настоящими условиями, Пользователь разрешает сохранять платёжный токен банковской карты и использовать его для последующих автоматических списаний.",
+        "By making the first payment and accepting these terms, the User authorises storing the bank card's payment token and using it for subsequent automatic debits."
+      ),
+      p(
+        "Реквизиты банковской карты не хранятся у ОсОО «Пэй Флоу». Обработка платёжных данных осуществляется платёжным провайдером, через которого проводится оплата, в соответствии с его правилами безопасности.",
+        "Bank card details are not stored by Pay Flow LLC. Payment data is processed by the payment provider handling the payment, in line with its security rules."
+      ),
+
+      h3("3. Условия списания", "3. Debit terms"),
+      p(
+        "Списание денежных средств осуществляется в рублях в размере стоимости выбранного тарифа, указанной в разделе «Тарифы» и перед оплатой, с периодичностью, соответствующей выбранному сроку подписки: раз в 1, 3 или 12 месяцев.",
+        "Funds are debited in roubles in the amount of the chosen plan's price, shown in the Pricing section and before payment, at the interval matching the chosen subscription period: once every 1, 3 or 12 months."
+      ),
+      p(
+        "Первое списание производится в момент оформления подписки. Последующие списания производятся автоматически в дату очередного расчётного периода.",
+        "The first debit is made when the subscription is taken out. Subsequent debits are made automatically on the date of each next billing period."
+      ),
+      p(
+        "Для тарифа «Старт» предусмотрен бесплатный пробный период – первые сутки. Первое платное списание производится после окончания пробного периода, через 24 часа после его начала.",
+        "The Start plan includes a free trial for the first day. The first paid debit is made when the trial ends, 24 hours after it starts."
+      ),
+      p(
+        "Подписка действует до момента её отмены Пользователем либо до истечения срока, если срок подписки ограничен.",
+        "The subscription remains active until the User cancels it or until its term expires, if the term is limited."
+      ),
+
+      h3("4. Уведомления", "4. Notifications"),
+      p(
+        "Информация о стоимости, периодичности списаний, дате следующего платежа и порядке отмены подписки доводится до Пользователя до момента подключения рекуррентных платежей.",
+        "Information on the price, debit interval, next payment date and how to cancel is provided to the User before recurring payments are enabled."
+      ),
+      p(
+        "За 1 день до очередного списания Пользователю может быть направлено уведомление в Telegram-боте или на email, указанный при регистрации.",
+        "One day before each debit the User may be sent a notification in the Telegram bot or to the email provided at sign-up."
+      ),
+
+      h3("5. Неуспешное списание", "5. Failed debits"),
+      p(
+        "Если списание не удалось из-за недостатка средств, блокировки карты, истечения срока её действия или иной причины, доступ к услуге может быть приостановлен.",
+        "If a debit fails due to insufficient funds, a blocked or expired card or any other reason, access to the service may be suspended."
+      ),
+      p(
+        "ОсОО «Пэй Флоу» и/или платёжный провайдер вправе повторить попытку списания. Количество повторных попыток: не более 3 в течение 3 дней.",
+        "Pay Flow LLC and/or the payment provider may retry the debit. Number of retries: no more than 3 within 3 days."
+      ),
+
+      h3("6. Отмена рекуррентных платежей", "6. Cancelling recurring payments"),
+      p(
+        "Пользователь вправе в любой момент отменить рекуррентные платежи одним из следующих способов:",
+        "The User may cancel recurring payments at any time in one of the following ways:"
+      ),
+      {
+        type: "ul",
+        items: [
+          {
+            ru: "в личном кабинете, на странице Платежи для управления подпиской:",
+            en: "on the Payments page in your account:",
+            link: { href: CONTACTS.cabinet, label: "infra.dominants.link" },
+          },
+          {
+            ru: "в Telegram-боте TeamDominant:",
+            en: "in the TeamDominant Telegram bot:",
+            link: { href: CONTACTS.telegram, label: "@teamdominant_get_bot" },
+          },
+          {
+            ru: "направив запрос на email:",
+            en: "by sending a request to:",
+            link: { href: `mailto:${CONTACTS.email}`, label: CONTACTS.email },
+          },
+        ],
+      },
+      p(
+        "Отмена подписки прекращает будущие автоматические списания. Уже оплаченный период предоставления услуги действует до окончания оплаченного срока, если иное не предусмотрено условиями тарифа.",
+        "Cancelling the subscription stops future automatic debits. The already paid period remains active until the end of the paid term, unless the plan terms state otherwise."
+      ),
+
+      h3("7. Возвраты", "7. Refunds"),
+      p(
+        "Возврат денежных средств осуществляется в соответствии с разделом «Оплата и возвраты» Пользовательского соглашения и применимым законодательством.",
+        "Refunds are made in accordance with the “Payment and refunds” section of the User agreement and applicable law."
+      ),
+      p(
+        `Если Пользователь считает списание ошибочным, он может обратиться в поддержку по адресу ${CONTACTS.email} в течение 24 часов с момента списания.`,
+        `If the User believes a debit was made in error, they may contact support at ${CONTACTS.email} within 24 hours of the debit.`
+      ),
+
+      h3("8. Изменение стоимости и условий подписки", "8. Changes to price and subscription terms"),
+      p(
+        "ОсОО «Пэй Флоу» вправе изменить стоимость, периодичность или иные условия подписки, предварительно уведомив Пользователя не менее чем за 7 дней до вступления изменений в силу.",
+        "Pay Flow LLC may change the price, interval or other subscription terms after notifying the User at least 7 days before the changes take effect."
+      ),
+      p(
+        "Если Пользователь не согласен с изменениями, он вправе отменить подписку до даты следующего списания.",
+        "If the User does not agree with the changes, they may cancel the subscription before the next debit date."
       ),
     ],
   },

@@ -39,7 +39,17 @@ function Block({ block }: { block: LegalBlock }) {
       return (
         <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-ink/80 marker:text-brand">
           {block.items.map((item) => (
-            <li key={item.en}>{t(item)}</li>
+            <li key={item.en}>
+              {t(item)}
+              {item.link && (
+                <>
+                  {" "}
+                  <a href={item.link.href} className="font-medium text-brand underline-offset-4 hover:underline">
+                    {item.link.label}
+                  </a>
+                </>
+              )}
+            </li>
           ))}
         </ul>
       )
