@@ -372,8 +372,8 @@ export const LEGAL_SECTIONS: LegalSection[] = [
     blocks: [
       h3("1. Общие положения", "1. General provisions"),
       p(
-        "Настоящее Согласие регулирует порядок автоматического регулярного списания денежных средств с банковской карты Пользователя в пользу ОсОО «Пэй Флоу» за предоставление доступа к сервису защищённого соединения TeamDominant по выбранному тарифу подписки.",
-        "This Consent governs the automatic regular debiting of funds from the User's bank card in favour of Pay Flow LLC (ОсОО «Пэй Флоу») for access to the TeamDominant secure-connection service under the chosen subscription plan."
+        "Настоящее Согласие регулирует порядок автоматического регулярного списания денежных средств с банковской карты Пользователя в пользу ОсОО «Альянс Торг Компани» за предоставление доступа к сервису защищённого соединения TeamDominant по выбранному тарифу подписки.",
+        "This Consent governs the automatic regular debiting of funds from the User's bank card in favour of Alliance Torg Company LLC (ОсОО «Альянс Торг Компани») for access to the TeamDominant secure-connection service under the chosen subscription plan."
       ),
       p(
         "Рекуррентный платёж – это автоматическое повторное списание денежных средств без повторного ввода реквизитов банковской карты Пользователем.",
@@ -390,8 +390,8 @@ export const LEGAL_SECTIONS: LegalSection[] = [
         "By making the first payment and accepting these terms, the User authorises storing the bank card's payment token and using it for subsequent automatic debits."
       ),
       p(
-        "Реквизиты банковской карты не хранятся у ОсОО «Пэй Флоу». Обработка платёжных данных осуществляется платёжным провайдером, через которого проводится оплата, в соответствии с его правилами безопасности.",
-        "Bank card details are not stored by Pay Flow LLC. Payment data is processed by the payment provider handling the payment, in line with its security rules."
+        "Реквизиты банковской карты не хранятся у ОсОО «Альянс Торг Компани». Обработка платёжных данных осуществляется платёжным провайдером, через которого проводится оплата, в соответствии с его правилами безопасности.",
+        "Bank card details are not stored by Alliance Torg Company LLC. Payment data is processed by the payment provider handling the payment, in line with its security rules."
       ),
 
       h3("3. Условия списания", "3. Debit terms"),
@@ -428,8 +428,8 @@ export const LEGAL_SECTIONS: LegalSection[] = [
         "If a debit fails due to insufficient funds, a blocked or expired card or any other reason, access to the service may be suspended."
       ),
       p(
-        "ОсОО «Пэй Флоу» и/или платёжный провайдер вправе повторить попытку списания. Количество повторных попыток: не более 3 в течение 3 дней.",
-        "Pay Flow LLC and/or the payment provider may retry the debit. Number of retries: no more than 3 within 3 days."
+        "ОсОО «Альянс Торг Компани» и/или платёжный провайдер вправе повторить попытку списания. Количество повторных попыток: не более 3 в течение 3 дней.",
+        "Alliance Torg Company LLC and/or the payment provider may retry the debit. Number of retries: no more than 3 within 3 days."
       ),
 
       h3("6. Отмена рекуррентных платежей", "6. Cancelling recurring payments"),
@@ -474,8 +474,8 @@ export const LEGAL_SECTIONS: LegalSection[] = [
 
       h3("8. Изменение стоимости и условий подписки", "8. Changes to price and subscription terms"),
       p(
-        "ОсОО «Пэй Флоу» вправе изменить стоимость, периодичность или иные условия подписки, предварительно уведомив Пользователя не менее чем за 7 дней до вступления изменений в силу.",
-        "Pay Flow LLC may change the price, interval or other subscription terms after notifying the User at least 7 days before the changes take effect."
+        "ОсОО «Альянс Торг Компани» вправе изменить стоимость, периодичность или иные условия подписки, предварительно уведомив Пользователя не менее чем за 7 дней до вступления изменений в силу.",
+        "Alliance Torg Company LLC may change the price, interval or other subscription terms after notifying the User at least 7 days before the changes take effect."
       ),
       p(
         "Если Пользователь не согласен с изменениями, он вправе отменить подписку до даты следующего списания.",
@@ -492,17 +492,17 @@ export const LEGAL_SECTIONS: LegalSection[] = [
         rows: [
           {
             label: { ru: "Компания", en: "Company" },
-            value: { ru: "ОсОО «Пэй Флоу»", en: "Pay Flow LLC (ОсОО «Пэй Флоу»)" },
+            value: { ru: "ОсОО «Альянс Торг Компани»", en: "Alliance Torg Company LLC (ОсОО «Альянс Торг Компани»)" },
           },
           {
             label: { ru: "Адрес", en: "Address" },
             value: {
-              ru: "Кыргызская Республика, г. Бишкек, Первомайский район, пер. Клубный, д. 18, кв. 5",
-              en: "Apt. 5, 18 Klubny Lane, Pervomaisky District, Bishkek, Kyrgyz Republic",
+              ru: "Кыргызская Республика, Бишкек, Октябрьский район, 7-мкр., ул. Безымянная, д. 37/2",
+              en: "37/2 Bezymyannaya St., 7th Microdistrict, Oktyabrsky District, Bishkek, Kyrgyz Republic",
             },
           },
-          { label: { ru: "ОГРН", en: "OGRN (registration no.)" }, value: same("326149-3301-ООО") },
-          { label: { ru: "ИНН", en: "INN (taxpayer ID)" }, value: same("9909762323") },
+          { label: { ru: "ОГРН", en: "OGRN (registration no.)" }, value: same("310076-3301-ООО") },
+          { label: { ru: "ИНН", en: "INN (taxpayer ID)" }, value: same("9909710244") },
           { label: { ru: "Эл. почта", en: "Email" }, value: same(CONTACTS.email), href: `mailto:${CONTACTS.email}` },
           {
             label: { ru: "Telegram", en: "Telegram" },
